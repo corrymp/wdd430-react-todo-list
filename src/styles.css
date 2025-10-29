@@ -1,0 +1,207 @@
+:root {
+    --bg: #1e1e1e;
+
+    --accent-base: 138, 68%;
+    --accent30: hsl(var(--accent-base), 30%);
+    --accent40: hsl(var(--accent-base), 40%);
+    --accent50: hsl(var(--accent-base), 50%);
+    --accent50-op1: hsl(var(--accent-base), 50%, 0.1);
+    --accent50-op2: hsl(var(--accent-base), 50%, 0.2);
+    --accent70: hsl(var(--accent-base), 70%);
+    --accent80: hsl(var(--accent-base), 80%);
+    --accent90: hsl(var(--accent-base), 90%);
+
+    --danger-base: 219, 79%, 66%;
+    --danger: hsl(var(--danger-base));
+    --danger-op1: hsl(var(--danger-base), 0.1);
+    --danger-op2: hsl(var(--danger-base), 0.2);
+}
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--accent90);
+    max-width: 400px;
+    padding: 1rem;
+    margin: 0 auto;
+}
+
+.new-item-form {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+}
+
+.btn {
+    padding: .25em .5em;
+    border-radius: .25em;
+    cursor: pointer;
+    background: var(--accent50-op1);
+    outline: none;
+    border: 1px solid var(--accent50);
+    color: var(--accent50);
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background: var(--accent50-op2);
+}
+
+.btn.btn-danger {
+    background: var(--danger-op1);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+
+.btn.btn-danger:hover,
+.btn.btn-danger:focus-visible {
+    background: var(--danger-op2);
+}
+
+.new-item-form input {
+    outline: none;
+    border: 1px solid var(--accent40);
+    border-radius: .25em;
+    background: var(--accent30);
+    padding: .25em .5em;
+    color: var(--accent90);
+}
+
+.new-item-form input:focus {
+    border: 1px solid var(--accent70);
+}
+
+.header {
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: .5rem;
+}
+
+.list {
+    margin: 0;
+    padding: 0;
+    margin-left: 1rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+}
+
+.list li:has(input:checked) {
+    color: var(--accent40);
+}
+
+.list li {
+    position: relative;
+    display: flex;
+    gap: .5rem 1rem;
+    align-items: center;
+    padding-left: .25em;
+}
+
+.list li:nth-of-type(2n-1) {
+    background: var(--accent50-op1);
+}
+
+.list li label {
+    display: flex;
+    gap: .25rem;
+    cursor: pointer;
+    align-items: center;
+}
+
+.list li:has(input:focus-visible) {
+    outline: 1px solid var(--accent50);
+}
+
+.list li input {
+    outline: none;
+    width: 0;
+    height: 0;
+    appearance: none;
+    pointer-events: none;
+    position: absolute;
+}
+
+.list li label::before {
+    content: '';
+    display: block;
+    background: var(--accent90);
+    width: .9rem;
+    height: .9rem;
+    border-radius: .25em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.list li label:hover::before {
+    background: var(--accent80);
+}
+
+.list li:has(input:checked) label::before {
+    content: '✔';
+    background: var(--accent40);
+    font-size: .75rem;
+    font-weight: bold;
+    color: var(--accent90);
+}
+
+.list li:has(input:checked) label:hover::before {
+    background: var(--accent30);
+}
+
+.list li .btn {
+    justify-self: right;
+    margin-right: 0;
+}
+
+.list li details {
+    flex: 1;
+}
+
+.list li details summary {
+    font-size: .8em;
+    list-style: none;
+}
+
+.list li details summary::after {
+    font-family: monospace, monospace;
+    content: '[+]';
+    position: absolute;
+    right: 4.33em;
+}
+
+.list li details[open] summary::after {
+    content: '[-]';
+}
+
+.list li:not(:has(details)) {
+    justify-content: space-between;
+}
+
+.list li details span {
+    position: absolute;
+    padding: .25em .5em;
+    border-radius: .25em;
+    left: -2em;
+    top: calc(100% + .25em);
+    width: calc(100% + 3em);
+    cursor: pointer;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--accent50-op1));
+    outline: none;
+    border: 1px solid var(--accent50);
+    color: var(--accent50);
+    z-index: 10;
+}
